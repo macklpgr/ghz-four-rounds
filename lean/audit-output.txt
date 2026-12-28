@@ -1,0 +1,10 @@
+GHZ.thirtyOne : (GHZ.winning GHZ.zero3 GHZ.g31 GHZ.h31).card = 31 ∧ GHZ.DegreeLE 0 GHZ.zero3
+GHZ.thirty : (GHZ.winning GHZ.zero3 GHZ.g30 GHZ.h30).card = 30 ∧
+  GHZ.DegreeLE 0 GHZ.zero3 ∧ GHZ.DegreeLE 2 GHZ.g30 ∧ GHZ.DegreeLE 2 GHZ.h30
+GHZ.hundredSix : (GHZ.winning GHZ.f106 GHZ.g106 GHZ.h106).card = 106
+GHZ.hundred : (GHZ.winning GHZ.zero4 GHZ.g100 GHZ.h100).card = 100 ∧
+  GHZ.DegreeLE 0 GHZ.zero4 ∧ GHZ.DegreeLE 2 GHZ.g100 ∧ GHZ.DegreeLE 2 GHZ.h100
+'GHZ.thirtyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZ.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZ.hundredSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZ.hundred' depends on axioms: [propext, Classical.choice, Quot.sound]

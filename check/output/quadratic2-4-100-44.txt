@@ -1,0 +1,6 @@
+rounds 4, target 100: 163288 masks with at least 174 of 256 correct top bits
+44 orbits
+only orbit 44
+orbit 44 of size 28: block sum at most 102, 72 quadratics left, 1179648 first halves, best 100
+  a strategy with 100 wins, deg f <= 2: 0000000000008888 0001000188898889 2123656765676567
+maximum 100

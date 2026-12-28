@@ -1,0 +1,3 @@
+rounds 2, target 11: 0 masks with at least 14 of 16 correct top bits
+0 orbits
+no strategy with deg f <= 2 wins 11 pairs

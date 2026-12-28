@@ -1,0 +1,6 @@
+rounds 2, target 10: 16 masks with at least 12 of 16 correct top bits
+3 orbits
+orbit 2 of size 8: block sum at most 10, 1 quadratics left, 2 first halves, best 10
+  a strategy with 10 wins, deg f <= 2: 0000 0100 0323
+orbit 3 of size 4: block sum at most 10, 1 quadratics left, 4 first halves, best 10
+maximum 10

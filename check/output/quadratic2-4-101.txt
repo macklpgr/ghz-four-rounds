@@ -1,0 +1,20 @@
+rounds 4, target 101: 163288 masks with at least 174 of 256 correct top bits
+44 orbits
+orbit 17 of size 1792: block sum at most 101, 3 quadratics left, 0 first halves, best 0
+orbit 22 of size 896: block sum at most 101, 12 quadratics left, 6912 first halves, best 0
+orbit 23 of size 10752: block sum at most 101, 2 quadratics left, 0 first halves, best 0
+orbit 25 of size 14336: block sum at most 102, 4 quadratics left, 11136 first halves, best 0
+orbit 26 of size 3584: block sum at most 102, 4 quadratics left, 17664 first halves, best 0
+orbit 28 of size 10752: block sum at most 101, 4 quadratics left, 0 first halves, best 0
+orbit 29 of size 5376: block sum at most 101, 8 quadratics left, 0 first halves, best 0
+orbit 30 of size 7168: block sum at most 103, 3 quadratics left, 9984 first halves, best 0
+orbit 32 of size 3584: block sum at most 102, 12 quadratics left, 52992 first halves, best 0
+orbit 33 of size 448: block sum at most 101, 12 quadratics left, 0 first halves, best 0
+orbit 34 of size 2688: block sum at most 103, 8 quadratics left, 13312 first halves, best 0
+orbit 35 of size 1792: block sum at most 102, 12 quadratics left, 52992 first halves, best 0
+orbit 36 of size 256: block sum at most 101, 28 quadratics left, 16128 first halves, best 0
+orbit 40 of size 448: block sum at most 101, 12 quadratics left, 0 first halves, best 0
+orbit 41 of size 56: block sum at most 102, 12 quadratics left, 3072 first halves, best 0
+orbit 42 of size 224: block sum at most 102, 4 quadratics left, 768 first halves, best 0
+orbit 44 of size 28: block sum at most 102, 24 quadratics left, 442368 first halves, best 0
+no strategy with deg f <= 2 wins 101 pairs

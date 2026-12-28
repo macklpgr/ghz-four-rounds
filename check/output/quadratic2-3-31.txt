@@ -1,0 +1,8 @@
+rounds 3, target 31: 136 masks with at least 46 of 64 correct top bits
+5 orbits
+orbit 1 of size 64: block sum at most 32, 3 quadratics left, 396 first halves, best 31
+  a strategy with 31 wins, deg f <= 2: 00000000 01240000 07774567
+orbit 3 of size 32: block sum at most 32, 3 quadratics left, 396 first halves, best 0
+orbit 4 of size 24: block sum at most 32, 2 quadratics left, 208 first halves, best 0
+orbit 5 of size 12: block sum at most 32, 3 quadratics left, 576 first halves, best 31
+maximum 31

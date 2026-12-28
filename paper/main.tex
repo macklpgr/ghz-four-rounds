@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Exact values for three and four parallel GHZ games},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Classical strategies for the parallel GHZ game},
+ pdfkeywords={GHZ game, parallel repetition, CHSH game, exhaustive search},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Three and four parallel GHZ games}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\prog}[1]{\texttt{#1}}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{23}{27}\selectfont\bfseries Exact values for three and four\\ parallel GHZ games\par}
+\vspace{10pt}
+{\large Mack Grenfell\par}
+\vspace{4pt}
+{\small 28 December 2026\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}\noindent
+In $n$ parallel rounds of the GHZ game three players receive $x$, $y$ and $x+y$, where $x,y\in\mathbb F_2^n$ are uniform, and win if their $n$-bit answers add up to the bitwise OR of $x$ and $y$. By exhaustive computation we show that classical players can win at most $31$ of the $64$ question pairs for $n=3$ and at most $106$ of the $256$ pairs for $n=4$, and that these numbers are attained. If the answer bits of one designated player must be polynomials of degree at most two over $\mathbb F_2$, the maxima are $31$ and $100$. If this is required of all three players, they are $30$ and $100$. So four is the first number of rounds for which optimal play needs degree at least three from every player. Chandler proved that this happens for $277$ rounds and left the first such number open. The four strategies are checked in Lean. The upper bounds rest on exhaustive searches, and the two for four rounds were each carried out with two programs.
+\end{abstract}
+
+\section{Introduction}
+
+Let $x,y\in\F^n$ and $z=x+y$. The three players of the $n$-fold parallel GHZ game see $x$, $y$ and $z$ respectively, and each answers with $n$ bits that depend only on their own question. They win if in every coordinate the sum of the three answers is $x_i\lor y_i$. A deterministic strategy is a triple of functions $f,g,h:\F^n\to\F^n$. It wins the pair $(x,y)$ if
+\begin{equation}\label{e:win}
+ f(x)+g(y)+h(x+y)=x\lor y ,
+\end{equation}
+where $\lor$ is the bitwise OR. As $x+y+z=0$ forces $x\lor y=y\lor z=x\lor z$, the game is symmetric in the three players. Let $W_n$ be the largest number of pairs, out of $4^n$, that a strategy wins. Shared randomness does not help, so $W_n/4^n$ is the classical value of the game. Replacing $h(z)$ by $h(z)+z$ gives the equivalent form with $x\land y$ on the right of \eqref{e:win}.
+
+We say that $f$ has degree at most $d$ if each of its $n$ output bits, written as a multilinear polynomial over $\F$ in the $n$ input bits, has degree at most $d$.
+
+\begin{theorem}\label{t:main}
+The largest numbers of winning pairs are as follows.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rounds & $1$ & $2$ & $3$ & $4$\\
+Pairs of questions & $4$ & $16$ & $64$ & $256$\\
+\midrule
+All strategies & $3$ & $10$ & $31$ & $106$\\
+One designated player of degree at most two & $3$ & $10$ & $31$ & $100$\\
+All three players of degree at most two & $3$ & $10$ & $30$ & $100$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three rounds the maximum is already $30$ if two designated players have degree at most two.
+\end{theorem}
+
+\begin{corollary}\label{c:first}
+In every optimal strategy for four rounds each of the three players has degree at least three. For $n\le3$ there is an optimal strategy in which some player has degree at most two.
+\end{corollary}
+
+\begin{proof}
+The first statement compares the first two rows of the table. For $n\le2$ every function has degree at most two, and for $n=3$ the first two rows agree.
+\end{proof}
+
+Chandler~\cite[Section~3]{Ch} proved that a strategy with one player of degree at most two wins with probability at most $((2+\sqrt2)/4)^n$, and that for $n=277$ this is less than $W_n/4^n$. He left the value of $W_{277}$ and the first length with this property open. Corollary~\ref{c:first} answers the second question. It does not say that the property holds for all $n\ge4$.
+
+\subsection*{The strategies}
+A table lists the answers to the questions $0,1,2,\dots$, where bit $i$ of a number belongs to round $i$, and answers are written as hexadecimal digits.
+\begin{center}
+\begin{tabular}{@{}rrlll@{}}
+\toprule
+Rounds & Wins & $f$ & $g$ & $h$\\
+\midrule
+$1$ & $3$ & \texttt{00} & \texttt{00} & \texttt{01}\\
+$2$ & $10$ & \texttt{0000} & \texttt{0001} & \texttt{2123}\\
+$3$ & $31$ & \texttt{00000000} & \texttt{00000124} & \texttt{43334567}\\
+$3$ & $30$ & \texttt{00000000} & \texttt{00010001} & \texttt{21236567}\\
+$4$ & $106$ & \texttt{6963656799abcdef} & \texttt{0000000100020481} & \texttt{0000000100020488}\\
+$4$ & $100$ & \texttt{0000000000000000} & \texttt{0001000100014445} & \texttt{a9ab6567a9abedef}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The strategy with $30$ wins plays the first two rounds with the two-round strategy and the third with the one-round strategy. The one with $100$ wins plays the two-round strategy twice. Hence each answer bit in these two depends on at most two question bits and has degree at most two. In the strategies with $31$ and $100$ wins the first player is even constant. The lower bounds for three and four rounds, with the degrees, are also proved in Lean (Section~\ref{s:programs}).
+
+\subsection*{Relation to CHSH and to earlier work}
+If $f=0$, then \eqref{e:win} says $g(y)+h(z)=y\lor z$ for independent uniform $y,z$. After complementing questions and answers this is the parallel CHSH game, as Chandler observed for affine $f$ \cite[Section~3]{Ch}. So Theorem~\ref{t:main} contains the values $10/16$, $31/64$ and $100/256$ for two, three and four parallel CHSH games. The first two are known: $10/16$ is in Cleve, Slofstra, Unger and Upadhyay \cite{CSUU}, who refer to earlier work, and Ambainis \cite{Am} quotes $31/64$ with references to \cite{CSUU} and to Ara\'ujo, Hirsch and Quintino \cite{AHQ}. In particular the lower bound $W_3\ge31$ is not new. The value for four games lies below the general bound $((1+\sqrt5)/4)^n$ of Ambainis, which allows $109$ of $256$. We know of no source for it, but our search of this literature was short.
+
+For the GHZ game itself, $W_2=10$ is in \cite[Appendix~A]{Ch}. We found neither $W_3$ nor $W_4$ in the literature, and make no claim of priority. The search covered arXiv, Zenodo, GitHub and the general web.
+
+Since strategies for $m$ and $n$ rounds can be played side by side, $W_{m+n}\ge W_mW_n$, and the repetition rate $\rho=\lim_n W_n^{1/n}/4=\sup_n W_n^{1/n}/4$ exists. Holmgren and Raz \cite{HR} proved that $W_n/4^n$ tends to zero polynomially fast, and Braverman, Khot and Minzer \cite{BKM} that $\rho<1$. The lower bound $\rho\ge\sqrt3/2>0.866$ is due to Chandler \cite{Ch} and Zong \cite{Zo}. The value $W_4=106$ gives only $\rho\ge106^{1/4}/4>0.802$, so the results here say nothing new about $\rho$.
+
+\section{Symmetries and a test on one bit}\label{s:sym}
+
+For a strategy $(f,g,h)$ let
+\[
+ e(x,y)=f(x)+g(y)+h(x+y)+(x\lor y)\in\F^n
+\]
+be its error. The strategy wins $(x,y)$ if and only if $e(x,y)=0$.
+
+\begin{lemma}\label{l:affine}
+Let $M:\F^n\to\F^n$ be linear and $a,b\in\F^n$. Then $f(x)+Mx+a$, $g(y)+My+b$ and $h(z)+Mz+a+b$ have the same error as $f,g,h$. If $p_0,\dots,p_r\in\F^n$ are affinely independent and $q\in\F^n$, one can choose $M,a,b$ such that the new first function vanishes at $p_0,\dots,p_r$ and the new second function at $q$.
+\end{lemma}
+
+\begin{proof}
+The added terms sum to zero. An affine map can be prescribed on affinely independent points, which gives $M$ and $a$, and then $b$ is determined by the value at $q$.
+\end{proof}
+
+We call such a change an affine correction. It does not affect terms of degree two or more. The affine corrections form a group of order $2^{n^2+2n}$ that acts freely on strategies. If $p_0,\dots,p_n$ is an affine basis, the correction in Lemma~\ref{l:affine} is unique, so every orbit contains exactly one strategy that is normalised in this way.
+
+\begin{lemma}\label{l:sym}
+Let $A\in\GL_n(\F)$ and $s,t\in\F^n$. There is a bijection $(f,g,h)\mapsto(f',g',h')$ of the set of strategies such that
+\[
+ e'(Ax+s,Ay+t)=A\,e(x,y)\qquad(x,y\in\F^n).
+\]
+In particular it preserves the number of wins. The function $f'$ has degree at most two if and only if $f$ has, and the same holds for $g$ and $h$.
+\end{lemma}
+
+\begin{proof}
+For $v\in\F^n$ let $\hat v\in(\Z/4)^n$ be the vector with the same entries $0$ and $1$, and let $\hat A$ be the lift of $A$ in the same sense. Put $\phi_f(x)=\hat x+2\hat f(x)$, and similarly for $g$ and $h$. If $x+y+z=0$, then in each coordinate the integers $\hat x_i+\hat y_i+\hat z_i$ are $0$ or $2$, and $2$ exactly if $x_i\lor y_i=1$. Hence
+\begin{equation}\label{e:four}
+ \phi_f(x)+\phi_g(y)+\phi_h(z)=2\,\hat e(x,y).
+\end{equation}
+This encoding modulo four is the one used in \cite{BKM,Ch}. Define $f',g',h'$ by
+\[
+ \phi_{f'}(Ax+s)=\hat A\phi_f(x)+\hat s,\quad
+ \phi_{g'}(Ay+t)=\hat A\phi_g(y)+\hat t,\quad
+ \phi_{h'}(Az+s+t)=\hat A\phi_h(z)-\hat s-\hat t .
+\]
+Both sides of each equation agree modulo two, so this is possible in exactly one way, and since $A$ is invertible, $f$ can be recovered from $f'$, and likewise for $g$ and $h$. The three new questions sum to zero, and by \eqref{e:four} the three right-hand sides sum to $2\hat A\hat e(x,y)$. This is the claim on $e'$.
+
+For the degree, recall that a sum of integers $b_1,\dots,b_k\in\{0,1\}$ is congruent modulo four to $c+2d$, where $c,d\in\{0,1\}$ are the residues modulo two of $\sum_pb_p$ and of $\sum_{p<q}b_pb_q$. Each coordinate of $\hat A\hat x+\hat s$ is a sum of this kind whose terms are question bits and constants. So $f'(Ax+s)=Af(x)+c(x)$, where the entries of $c$ have degree at most two in $x$. An invertible affine change of variables preserves degrees. The same argument applies to $g$ and to $h$, where $-\hat s-\hat t=\hat s+\hat t+2(\hat s+\hat t)$ only adds a constant.
+\end{proof}
+
+\begin{lemma}\label{l:test}
+Let $n\ge2$ and $N=2^n$. For a strategy with $W$ wins and $0\ne\lambda\in\F^n$ let $K_\lambda$ be the number of pairs $(x,y)$ with $\lambda\cdot e(x,y)=0$. Then every $K_\lambda$ is even and
+\[
+ \sum_{\lambda\ne0}\Bigl(K_\lambda-\frac{N^2}2\Bigr)=\frac N2\,(W-N).
+\]
+\end{lemma}
+
+\begin{proof}
+A pair with $e(x,y)=0$ is counted in all $N-1$ numbers $K_\lambda$ and any other pair in $N/2-1$ of them. So $\sum K_\lambda=W(N-1)+(N^2-W)(N/2-1)$, and subtracting $(N-1)N^2/2$ gives the formula. The sum of $\lambda\cdot e(x,y)$ over all pairs is zero in $\F$, because every value of $f$, $g$ and $h$ occurs $N$ times and every coordinate of $x\lor y$ equals one for $3N^2/4$ pairs, both even numbers. Hence $N^2-K_\lambda$ is even.
+\end{proof}
+
+For $n=4$ the sum has $15$ terms and equals $8(W-16)$. If $W\ge107$, some $K_\lambda-128$ is at least $728/15>48$, so $K_\lambda\ge178$. If $W\ge101$, some $K_\lambda-128$ is at least $680/15>45$, so $K_\lambda\ge174$. Apply Lemma~\ref{l:sym} with a matrix $A$ whose last row is $\lambda$. Then $\lambda\cdot e$ becomes the last coordinate of the new error. The number of wins and the bound on the degree of a player do not change. We have shown:
+
+\begin{proposition}\label{p:mask}
+If some four-round strategy wins at least $107$ pairs, then there is one with as many wins whose set
+\[
+ S=\{(x,y):e(x,y)_4=0\}
+\]
+has at least $178$ elements. If some strategy with $\deg f\le2$ wins at least $101$ pairs, there is one with $\deg f\le2$, as many wins and $|S|\ge174$.
+\end{proposition}
+
+We call $S$ the mask of the strategy. It depends only on the fourth answer bits $f_4,g_4,h_4$, and all winning pairs lie in it. Call the fourth bit of a question its top bit and write $x=(x',i)$, $y=(y',j)$ with $x',y'\in\F^3$ and $i,j\in\F$. Let $F_i(x')\in\F^3$ consist of the first three answer bits of $f(x',i)$ and define $G_j$ and $H_k$ in the same way. A pair in $S$ is won if and only if
+\begin{equation}\label{e:block}
+ F_i(x')+G_j(y')+H_{i+j}(x'+y')=x'\lor y'.
+\end{equation}
+So in each of the four blocks, given by $i$ and $j$, the players play three rounds, and only the pairs in $S_{ij}=\{(x',y'):((x',i),(y',j))\in S\}$ count. For $T\subset\F^3\times\F^3$ let $c(T)$ be the largest number of pairs in $T$ that a three-round strategy wins, and $c_2(T)$ the largest number for strategies whose first player has degree at most two. Clearly
+\begin{equation}\label{e:caps}
+ W\le\sum_{i,j}c(S_{ij}),
+\end{equation}
+and if $\deg f\le2$, the same holds with $c_2$. These bounds ignore that each table occurs in two blocks.
+
+All searches below use one estimate. Suppose the first table $F$ is known and the second table $G$ is known on a set $Y$. For $z\in\F^3$ and $v\in\F^3$ let $m_z(v)$ be the number of pairs $(x',y')\in T$ with $y'\in Y$, $x'+y'=z$ and $F(x')+G(y')+(x'\lor y')=v$. The best choice of the third table on these pairs is a most frequent $v$ for each $z$, so at most
+\begin{equation}\label{e:hist}
+ \sum_z\max_vm_z(v)+|\{(x',y')\in T:y'\notin Y\}|
+\end{equation}
+pairs in $T$ can be won in any completion, and for $Y=\F^3$ this number is attained. A search that assigns $G$ one value at a time can stop whenever \eqref{e:hist} is below its target.
+
+\section{Up to three rounds}
+
+For $n=1$ and $n=2$ the program \prog{small.cpp} tries all $4^3$ and all $256^3$ strategies. The maxima are $3$ and $10$.
+
+For $n=3$ we may assume by Lemma~\ref{l:affine} that $f$ vanishes at $0$ and the three unit vectors and that $g(0)=0$. The program runs through all $8^4\cdot8^7=2^{33}$ remaining pairs $(f,g)$. For each of them it adds up the maxima in \eqref{e:hist} with $T=\F^3\times\F^3$ and $Y=\F^3$. It uses no other symmetry and does not prune. The coefficient of $x_1x_2x_3$ in a function on $\F^3$ is the sum of its eight values, so the degrees can be read off. The result is as follows.
+\begin{itemize}
+\item The maximum is $31$. It is attained by $161\,280$ normalised strategies, and hence by $161\,280\cdot2^{15}=5\,284\,823\,040$ strategies.
+\item Of the normalised optimal strategies, $5376$ have $\deg f\le2$ and $5376$ have $\deg g\le2$.
+\item If $\deg f\le2$ and $\deg g\le2$, the maximum is $30$ for arbitrary $h$.
+\end{itemize}
+Together with the strategies in the introduction and the symmetry between the players, this proves Theorem~\ref{t:main} for $n\le3$.
+
+\section{Four rounds}
+
+Suppose that some strategy wins at least $107$ pairs, and take one as in Proposition~\ref{p:mask}. The program \prog{four.cpp} derives a contradiction in three steps.
+
+\emph{Step 1: masks.} We apply Lemma~\ref{l:affine} to the fourth answer bits, with the players in a different order. So we may assume that $h_4$ vanishes at $0$ and the unit vectors and that $g_4(1,1,1,1)=0$. This leaves $2^{11}\cdot2^{15}$ pairs $(g_4,h_4)$. If $f_4=0$ gives $d_x$ errors in the row of $x$, the better value of $f_4(x)$ makes $8+|d_x-8|$ of the $16$ top bits correct, and the other value makes $2|d_x-8|$ fewer correct. The program tries both values in every row, including ties, and drops a branch only if fewer than $178$ correct top bits remain possible. It finds $452\,728$ masks.
+
+\emph{Step 2: bounds for the blocks.} By Lemma~\ref{l:sym} for three rounds, $c(T)$ does not change under the maps $(x',y')\mapsto(Ax'+s,Ay'+t)$ and under permutations of the three players. The program contains a list of $35$ sets $T$ with proposed values of $c(T)$. It proves for each of them that no strategy wins more. For this it puts the first table to zero on an affine basis of the nonempty rows of $T$, as allowed by Lemma~\ref{l:affine}, tries all values in the other nonempty rows, and assigns the second table value by value with the estimate \eqref{e:hist}. It then generates the images of the $35$ sets. Every block of every mask is among them; otherwise the program would stop with an error. The sum in \eqref{e:caps} is at least $107$ for only $64\,064$ masks. These form six orbits under permutations of the players, translations and those linear maps in Lemma~\ref{l:sym} that preserve the last coordinate of the error. All these operations preserve $|S|$ and the numbers $c(S_{ij})$ up to order, and map attainable masks to attainable masks with the same number of wins. So it is enough to treat one mask in each orbit.
+
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Masks & Bounds $c(S_{ij})$ & Sum & Pairs of large blocks & Best completion\\
+\midrule
+$8\,064$ & $20,28,28,31$ & $107$ & $1$ & none\\
+$1\,792$ & $18,30,30,30$ & $108$ & $3$ & $97$\\
+$16\,128$ & $20,28,30,30$ & $108$ & $3$ & $97$\\
+$5\,376$ & $20,28,30,30$ & $108$ & $3$ & $102$\\
+$32\,256$ & $22,28,28,30$ & $108$ & $3$ & $100$\\
+$448$ & $24,28,28,28$ & $108$ & $3$ & $106$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Step 3: two blocks together.} Call a block large if $|S_{ij}|$ is $48$ or $56$. In these six cases a large block omits two parallel lines or one line of the $8\times8$ grid, where a line consists of the pairs with a fixed question for one of the players, and $c$ is $28$ or $30$ respectively. When the sum is $107$, there are two large blocks, and a strategy with $107$ wins attains the bound in every block. When the sum is $108$, there are three, and it attains the bound in all blocks but at most one. So it attains the bound in at least two large blocks. The program tries every pair of large blocks.
+
+Two different blocks share the top question of exactly one player. After permuting the players and translating we may assume that they are the blocks $(0,0)$ and $(0,1)$, which share the table $F_0$. By Lemma~\ref{l:affine} we may assume that $F_0$ vanishes at $0$ and the unit vectors and that $G_0(0)=G_1(0)=0$. Indeed, for $M$ linear on $\F^3$ and $a,b_0,b_1\in\F^3$, all four equations \eqref{e:block} are preserved if we add $M$ to all six tables and, in addition, the constants
+\[
+ a\ \text{to}\ F_0,\qquad a+b_0+b_1\ \text{to}\ F_1,\qquad b_j\ \text{to}\ G_j,\qquad a+b_j\ \text{to}\ H_j .
+\]
+The program lists all normalised strategies that attain the bound in the first block and all that attain it in the second, including all values at questions that do not occur in the block. A block without one line has $5376$ of them and a block without two parallel lines $3072$. They are computed for one position of the lines and carried over by Lemma~\ref{l:sym}. For each block the program checks that the transported strategies are normalised, distinct and attain the bound. Since Lemma~\ref{l:sym} gives a bijection and every orbit of affine corrections contains one normalised strategy, the transported list is then complete.
+
+A strategy that attains the bound in both blocks gives one entry of each list, $(F_0,G_0,H_0)$ and $(F_0,G_1,H_1)$, with the same $F_0$. For every such pair of entries only $F_1$ is unknown. It occurs in the blocks $(1,0)$ and $(1,1)$, and for each $x'$ the best value $F_1(x')$ is a most frequent one among
+\[
+ G_0(y')+H_1(x'+y')+(x'\lor y')\quad\text{and}\quad G_1(y')+H_0(x'+y')+(x'\lor y'),
+\]
+where $y'$ runs over the pairs $(x',y')$ in $S_{10}$ and in $S_{11}$ respectively. The last column of the table gives the largest total over all pairs of large blocks and all matching entries. It is at most $106$, a contradiction. (The column is a maximum over strategies that attain the bound in two large blocks, not over all strategies with that mask.) Together with the strategy in the introduction, $W_4=106$.
+
+\emph{Second program.} The program \prog{four2.cpp} normalises the fourth bits of $f$ and $g$ instead, finds the same number of masks, and sorts all of them into $37$ orbits before it bounds any block. It computes the numbers $c(T)$ without proposed values, and it solves the two blocks to be matched directly in their actual position, without transporting lists. It finds six orbits with sum at least $107$, with the same sums and the same best completions. Both programs follow the plan above and use \eqref{e:hist}.
+
+\section{One player of degree at most two}
+
+By symmetry let $f$ be the player of degree at most two. Suppose that such a strategy wins at least $101$ pairs, and take one as in Proposition~\ref{p:mask}, with $|S|\ge174$. By Lemma~\ref{l:affine} for the fourth bits, $f_4$ is a sum of some of the six monomials $x_ix_j$ with $i<j$. The low part of $f$ has degree at most two in $(x',i)$. So the sum $F_0+F_1$ is affine in $x'$, and with the corrections of the last section we may assume that
+\begin{equation}\label{e:QL}
+ F_0=Q,\qquad F_1=Q+L,\qquad G_0(0)=0,
+\end{equation}
+where $Q$ is a combination of $x_1x_2,x_1x_3,x_2x_3$ with coefficients in $\F^3$ and $L$ is linear. Indeed, $M$ and $a$ remove the affine part of $F_0$, $b_0$ is then determined by $G_0(0)$, and $b_1$ by the constant term of $F_1$. There are $512$ choices for $Q$ and $512$ for $L$. For a block with $i=1$ a further affine correction of that block alone removes $L$. So if $c_Q(T)$ denotes the largest number of pairs in $T$ won by three-round strategies with first table $Q$, then
+\begin{equation}\label{e:Q}
+ W\le\sum_{i,j}c_Q(S_{ij})
+\end{equation}
+for every strategy with \eqref{e:QL}. The two programs share this set-up and differ in how they combine the blocks.
+
+\emph{First program.} The program \prog{quadratic.cpp} normalises $g_4(1,1,1,1)=0$, runs through the $2^6\cdot2^{15}$ pairs $(f_4,g_4)$ and both values of $h_4$ at each question, as in Step~1, and finds $163\,288$ masks. It computes $c_2$ for the blocks by trying all $Q$ and assigning the second table with \eqref{e:hist}. It reuses values of $c_2$ under maps as in Lemma~\ref{l:sym} and the exchange of the second and third player. Only $32$ blocks need a computation. The sum of the four values $c_2(S_{ij})$ is never more than $103$. It is at least $101$ for $65\,972$ masks, which form $18$ orbits under these symmetries.
+
+For one mask in each orbit it chooses two blocks, one with $i=0$ and one with $i=1$, that share the top question of the second or of the third player. If necessary it exchanges these two players and relabels, so that the blocks are $(0,0)$ and $(1,0)$ and share $G_0$. Let $\ell\in\{0,1,2\}$ be the sum of the four bounds minus $101$. A strategy with $101$ wins misses the bound by at most $\ell$ in each block. For every $Q$ the program lists all strategies $(Q,G,H)$ in the block $(0,0)$ that miss the bound $c_2$ by at most $\ell$, up to affine corrections with $M=0$, and in the same way all strategies $(Q,G',H')$ in the block $(1,0)$ after the correction by $L$. If the largest score in the first list is smaller than the bound, the loss allowed in the second is smaller by the same amount. We may assume $G(0)=G'(0)=0$. Two entries belong to one strategy if and only if $G_0=G$ and $G_0+L=G'$, so $G+G'$ must be linear, and then it is $L$. This determines $H_0=H$ and $H_1=H'+L$. Only $G_1$ is left, which occurs in the blocks $(0,1)$ and $(1,1)$, and the best value $G_1(y')$ is again found for each $y'$ separately. There are $399\,894\,528$ matching pairs whose scores leave $101$ wins possible. The best completion has $100$ wins. So no strategy with $\deg f\le2$ wins $101$ pairs.
+
+\emph{Second program.} The program \prog{quadratic2.cpp} was written later, by a different AI system that had read the first. It shares no code with it and combines the blocks in another way. It normalises $g_4(0)=0$ and finds the same number of masks. It sorts them into $44$ orbits under all translations, all linear maps preserving the last coordinate, and the exchange of the second and third player, before it looks at any block. For each orbit and each $Q$ it computes the four numbers $c_Q(S_{ij})$ and stops if their sum is less than $101$. Of the $44\cdot512$ pairs of an orbit and a $Q$, only $164$ remain, in $17$ orbits, and the largest sum is again $103$. For these it runs through all $512$ maps $L$, so that $F_0$ and $F_1$ are known, and splits the grid into the halves $j=0$ and $j=1$. The unknown tables are $G_0$, $G_1$ and the two tables $H_0,H_1$, which occur in both halves. For one half, say $j$, the program lists every $G_j$ with $G_j(0)=0$ for which the best $H_0$ and $H_1$ for this half alone win at least $101-c_Q(S_{0,1-j})-c_Q(S_{1,1-j})$ pairs. (By \eqref{e:QL} one may normalise either $G_0(0)$ or $G_1(0)$, but not both.) For each entry it assigns the other table value by value, now counting votes for $H_0$ and $H_1$ from both halves, and cuts a branch only if \eqref{e:hist} or the bounds $c_Q$ exclude $101$ wins. No strategy with $101$ wins is found.
+
+The number of wins to be excluded is a parameter of this program, and so is the number of rounds. As a test we ran it with target $100$ instead of $101$ on one orbit, which consists of $28$ masks. There it finds a strategy with $100$ wins and checks it directly in the original game. We did not complete the search with target $100$ on all orbits, which the proof does not need. For two and three rounds, where Lemma~\ref{l:test} gives the corresponding bounds for the masks, it finds the maxima $10$ and $31$ of Theorem~\ref{t:main} and excludes $11$ and $32$.
+
+The strategy with $100$ wins in the introduction has a constant first player and two players of degree two. This completes the proof of Theorem~\ref{t:main}.
+
+\section{Programs and formal proofs}\label{s:programs}
+
+The programs and the Lean files are at \url{https://github.com/macklpgr/ghz-four-rounds}. The programs are written in C++17 and use only integer arithmetic, no libraries beyond the standard one and no input data. The script \prog{check/all.sh} compiles and runs them and compares the results with the stored output. On a laptop this takes about half an hour, most of it for \prog{quadratic2.cpp}.
+
+The upper bounds are computations and have no formal proof. For $n\le3$ they need only Lemma~\ref{l:affine} and a complete enumeration. For $n=4$ each of the bounds $106$ and $100$ was obtained by two programs that share the reductions of Section~\ref{s:sym} but no code. The two programs for $106$ find the same six orbits, with the same sums and the same best completions. The two for $100$ find the same number of masks and the same largest sum. As they share the reductions, an error there would affect both, so we have written these out in full.
+
+The Lean file states \eqref{e:win} for functions on bit vectors and proves that the four strategies for three and four rounds win exactly $31$, $30$, $106$ and $100$ pairs, that the first player is constant in all but the third, and that all players have degree at most two in the second and the fourth. The degree is defined there by the coefficients of the multilinear polynomials. The proofs use only the standard axioms \prog{propext}, \prog{Classical.choice} and \prog{Quot.sound}. Lean does not check the upper bounds.
+
+\section*{Contributions and use of AI}
+
+The mathematics, the programs and the text were produced by AI systems run by Mack Grenfell on 28 December 2026. GPT-6.3 Astra, in Codex, found the values and the method and wrote the programs \prog{four.cpp}, \prog{four2.cpp} and \prog{quadratic.cpp} and the Lean proofs. Claude Opus 5.6 compared these programs line by line with the argument and ran them again, wrote \prog{small.cpp} and \prog{quadratic2.cpp}, extended the Lean file by the degrees and the strategy with $30$ wins, and wrote this paper. No person has checked the proofs or the programs, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{9}\small
+\bibitem{Am} A.~Ambainis, \emph{Optimal bounds on the classical value of the repeated CHSH game}, preprint, 2026. \arx{2608.16439}.
+\bibitem{AHQ} M.~Ara\'ujo, F.~Hirsch and M.~T.~Quintino, \emph{Bell nonlocality with a single shot}, Quantum \textbf{4} (2020), 353. \arx{2005.13418}.
+\bibitem{BKM} M.~Braverman, S.~Khot and D.~Minzer, \emph{Parallel repetition for the GHZ game: exponential decay}, preprint, 2022. \arx{2211.13741}.
+\bibitem{Ch} J.~Chandler, \emph{A geometric lower bound for classical parallel repetition of the GHZ game}, preprint, 2026. \dto{10.5281/zenodo.24700092}.
+\bibitem{CSUU} R.~Cleve, W.~Slofstra, F.~Unger and S.~Upadhyay, \emph{Perfect parallel repetition theorem for quantum XOR proof systems}, Comput. Complexity \textbf{17} (2008), 282--299. \arx{quant-ph/0608146}.
+\bibitem{HR} J.~Holmgren and R.~Raz, \emph{A parallel repetition theorem for the GHZ game}, preprint, 2020. \arx{2008.05059}.
+\bibitem{Zo} Y.~Zong, \emph{Sum-difference entropy and the classical value of repeated GHZ}, preprint, 2026. \arx{2612.32114}.
+\end{thebibliography}
+\end{document}

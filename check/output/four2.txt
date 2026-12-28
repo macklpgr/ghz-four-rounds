@@ -1,0 +1,61 @@
+witness 106
+eligible scalar tests 452728
+representatives 37
+mask 7ebedeeef6fafcff size 50 upper 28
+mask ffffffffffffffff size 64 upper 31
+mask 101010101010101 size 8 upper 8
+mask 7fbfdfeff7fbfdfe size 56 upper 30
+mask 7cbcdcecf4f8fefd size 44 upper 27
+mask 303030303030303 size 16 upper 12
+mask 78b8d8e8f0fcfaf9 size 38 upper 25
+mask 707070707070707 size 24 upper 16
+mask 3f5f6f88848281 size 26 upper 22
+mask ff000000ffffffff size 40 upper 24
+mask 70b0d0e0f8f4f2f1 size 32 upper 22
+mask f0f0f0f0f0f0f0f size 32 upper 20
+mask 17284878606c6a69 size 26 upper 22
+mask 68a8c8f8e0eceae9 size 32 upper 23
+mask 1717171717171717 size 32 upper 20
+mask 3f3fcf300c0c0303 size 28 upper 21
+mask 3f3fcfcff3f3fcfc size 48 upper 28
+mask 60afcff08e8d8b87 size 34 upper 23
+mask 40bf4fb08c8c8383 size 28 upper 22
+candidate 1 independent upper 108
+  common 0 high 1 pairs 98304 maximum 100
+  common 1 high 1 pairs 0 maximum 0
+  common 2 high 1 pairs 98304 maximum 100
+mask 1f20407068646261 size 22 upper 20
+candidate 2 independent upper 108
+  common 0 high 1 pairs 98304 maximum 97
+  common 1 high 1 pairs 172032 maximum 97
+  common 2 high 1 pairs 98304 maximum 97
+mask 68a4c2f168a4c2f1 size 28 upper 23
+mask 60a0c0f0e8e4e2e1 size 26 upper 20
+mask 6fafcfff18141211 size 34 upper 24
+mask 61a1c1f1e9e5e31f size 34 upper 24
+mask f0f0ccccc3c3 size 24 upper 18
+mask 5f90f0304e4d4b47 size 30 upper 21
+mask 40bfb0b08c8c8383 size 26 upper 20
+candidate 3 independent upper 108
+  common 0 high 1 pairs 98304 maximum 102
+  common 1 high 1 pairs 98304 maximum 102
+  common 2 high 1 pairs 172032 maximum 99
+mask 3fa09088848281 size 18 upper 18
+candidate 4 independent upper 108
+  common 0 high 1 pairs 172032 maximum 97
+  common 1 high 1 pairs 172032 maximum 97
+  common 2 high 1 pairs 172032 maximum 97
+mask 5fafa0500a050a05 size 24 upper 20
+candidate 5 independent upper 107
+  common 1 high 1 pairs 0 maximum 0
+mask 4080e0d0c8c4c2c1 size 20 upper 17
+mask fff0f0ccccc3c3 size 32 upper 20
+mask c0a09088848281 size 14 upper 14
+mask 0 size 0 upper 0
+mask c3c333330f0fffff size 40 upper 24
+candidate 6 independent upper 108
+  common 0 high 1 pairs 393216 maximum 106
+  common 1 high 1 pairs 393216 maximum 106
+  common 2 high 1 pairs 393216 maximum 106
+mask 81412111090503ff size 22 upper 15
+verified candidates 6

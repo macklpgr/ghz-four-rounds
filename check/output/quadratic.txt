@@ -1,0 +1,52 @@
+Mask 0 cap 0 orbit 1
+Mask ffffffffffffffff cap 31 orbit 1
+Mask fefdfbf7efdfbf7f cap 28 orbit 16
+Mask 102040810204080 cap 8 orbit 16
+Mask 3030c0c3030c0c0 cap 12 orbit 56
+Mask fcfcf3f3cfcf3f3f cap 26 orbit 56
+Mask 70b0d0e70b0d0e0 cap 16 orbit 112
+Mask f8f4f2f18f4f2f1f cap 23 orbit 112
+Mask f0f0f0ff0f0f0f0 cap 20 orbit 28
+Mask 172b4d8e71b2d4e8 cap 20 orbit 112
+Mask fffcfaf6eedebe7e cap 27 orbit 64
+Mask 3050911214181 cap 14 orbit 64
+Mask 2020d0d3131c1c1 cap 17 orbit 448
+Mask 60a0c0f71b1d1e1 cap 20 orbit 896
+Mask e0e0e0ef1f1f1f1 cap 22 orbit 224
+Mask 162a4c8f70b3d5e9 cap 23 orbit 896
+Mask 1e2e4e8ef0f3f5f9 cap 24 orbit 896
+Mask 3e3ececef2f2fdfd cap 26 orbit 448
+Mask f0f3333c3c3 cap 18 orbit 112
+Mask 609060953a353a3 cap 20 orbit 672
+Mask 4080e0d73b3d3e3 cap 21 orbit 1344
+Mask c0c0c0cf3f3f3f3 cap 22 orbit 336
+Mask 1629468952a157ab cap 23 orbit 1792
+Mask 14284e8d72b1d7eb cap 24 orbit 2688
+Mask 56a956a956a956a9 cap 24 orbit 448
+Mask 55aa5aa566999669 cap 22 orbit 448
+Mask c0a0977b7d7e7 cap 22 orbit 448
+Mask 14244b8b3635c3cf cap 24 orbit 2688
+Mask ff00ff00ff00ff cap 20 orbit 14
+Mask 1fd04f710df407f cap 21 orbit 224
+Mask 3fc0cf330cfc03f cap 24 orbit 448
+Mask 3ff09fa21ee81be cap 24 orbit 448
+32 restricted games, 163288 masks, 65972 above 100 in the independent bound.
+Orbit 1 (1792) case 1 caps 31 24 26 20, spare 0 lists 5376,43008 matches 0 best 0
+Orbit 2 (1792) case 2 caps 24 20 31 26, spare 0 lists 384,576 matches 0 best 0
+Orbit 3 (896) case 3 caps 31 22 28 20, spare 0 lists 5376,155904 matches 129024 best 93
+Orbit 4 (10752) case 4 caps 31 24 26 20, spare 0 lists 5376,43008 matches 0 best 0
+Orbit 5 (14336) case 5 caps 28 23 28 23, spare 1 lists 1440768,1365504 matches 127690752 best 96
+Orbit 6 (3584) case 6 caps 31 23 28 20, spare 1 lists 306432,1365504 matches 27568128 best 96
+Orbit 7 (10752) case 7 caps 31 24 23 23, spare 0 lists 5376,196608 matches 0 best 0
+Orbit 8 (5376) case 8 caps 31 21 26 23, spare 0 lists 5376,43008 matches 0 best 0
+Orbit 9 (7168) case 9 caps 31 23 26 23, spare 2 lists 1935360,6322176 matches 92897280 best 97
+Orbit 10 (3584) case 10 caps 31 20 28 23, spare 1 lists 306432,1365504 matches 27568128 best 98
+Orbit 11 (448) case 11 caps 31 18 26 26, spare 0 lists 5376,43008 matches 0 best 0
+Orbit 12 (2688) case 12 caps 31 20 26 26, spare 2 lists 1935360,6322176 matches 92897280 best 98
+Orbit 13 (1792) case 13 caps 31 17 28 26, spare 1 lists 306432,1365504 matches 27568128 best 97
+Orbit 14 (256) case 14 caps 31 14 28 28, spare 0 lists 5376,155904 matches 129024 best 93
+Orbit 15 (448) case 15 caps 31 23 31 16, spare 0 lists 5376,5376 matches 43008 best 93
+Orbit 16 (56) case 16 caps 31 20 31 20, spare 1 lists 306432,301056 matches 473088 best 94
+Orbit 17 (224) case 17 caps 31 20 31 20, spare 1 lists 306432,301056 matches 473088 best 94
+Orbit 18 (28) case 18 caps 31 31 20 20, spare 1 lists 306432,1032192 matches 2457600 best 100
+Maximum with any designated quadratic player is at most 100.

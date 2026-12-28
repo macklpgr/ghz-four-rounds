@@ -1,0 +1,50 @@
+Direct lower certificate wins 106 of 256.
+Certified mask 0 cap 0 orbit 1
+Certified mask ffffffffffffffff cap 31 orbit 1
+Certified mask ffffffffffffff cap 30 orbit 24
+Certified mask ff00000000000000 cap 8 orbit 24
+Certified mask ffff000000000000 cap 12 orbit 84
+Certified mask ffffffffffff cap 28 orbit 84
+Certified mask ffffff0000000000 cap 16 orbit 168
+Certified mask ffffffffff cap 24 orbit 168
+Certified mask ffffffff00000000 cap 20 orbit 42
+Certified mask ffffff00ff000000 cap 20 orbit 168
+Certified mask 1fefefefefefefe cap 28 orbit 192
+Certified mask fe01010101010101 cap 14 orbit 192
+Certified mask fefe010101010101 cap 17 orbit 1344
+Certified mask fefefe0101010101 cap 20 orbit 2688
+Certified mask fefefefe01010101 cap 22 orbit 672
+Certified mask fefefe01fe010101 cap 23 orbit 2688
+Certified mask fefefefefe010101 cap 25 orbit 2688
+Certified mask fefefefefefe0101 cap 27 orbit 1344
+Certified mask fcfc030303030303 cap 18 orbit 336
+Certified mask fc03fc0303030303 cap 20 orbit 2016
+Certified mask fcfcfc0303030303 cap 21 orbit 4032
+Certified mask fc03fc03fc030303 cap 23 orbit 5376
+Certified mask ee21418100030509 cap 18 orbit 448
+Certified mask eede418100030509 cap 20 orbit 4032
+Certified mask eedebe8100030509 cap 22 orbit 5376
+Certified mask 11214181ff030509 cap 15 orbit 64
+Certified mask ee214181ff030509 cap 20 orbit 1344
+Certified mask eede4181ff030509 cap 21 orbit 4032
+Certified mask eedebe81ff030509 cap 24 orbit 5376
+Certified mask eede418100fc0509 cap 22 orbit 1344
+Certified mask eede4181fffc0509 cap 24 orbit 1344
+Certified mask ec234383fd01070b cap 22 orbit 8064
+Certified mask 13234383fdfe070b cap 20 orbit 672
+Certified mask ec234383fdfe070b cap 23 orbit 8064
+Certified mask ff3c55965596ff3c cap 24 orbit 112
+Surviving scalar orbit 8064
+Surviving scalar orbit 1792
+Surviving scalar orbit 16128
+Surviving scalar orbit 5376
+Surviving scalar orbit 32256
+Surviving scalar orbit 448
+452728 scalar masks with at least 178 successes, 64064 surviving the sum of caps.
+Caps 20 28 28 31, pairs 1, best joined score 0
+Caps 18 30 30 30, pairs 3, best joined score 97
+Caps 20 28 30 30, pairs 3, best joined score 97
+Caps 20 28 30 30, pairs 3, best joined score 102
+Caps 22 28 28 30, pairs 3, best joined score 100
+Caps 24 28 28 28, pairs 3, best joined score 106
+All higher scores excluded. W_4 = 106.

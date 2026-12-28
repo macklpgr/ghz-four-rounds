@@ -1,0 +1,7 @@
+rounds 1: maximum 3 of 4, attained by 32 triples
+rounds 2: maximum 10 of 16, attained by 12288 triples
+rounds 3, f and g cubic: maximum 31, attained by 150528 normalised triples
+rounds 3, deg f <= 2, g cubic: maximum 31, attained by 5376 normalised triples
+rounds 3, f cubic, deg g <= 2: maximum 31, attained by 5376 normalised triples
+rounds 3, deg f <= 2, deg g <= 2: maximum 30, attained by 107520 normalised triples
+rounds 3: maximum 31 of 64, attained by 161280 * 2^15 = 5284823040 triples
