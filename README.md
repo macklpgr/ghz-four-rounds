@@ -1,5 +1,7 @@
 # Exact values for three and four parallel GHZ games
 
+[Hexagon 2612.10441](https://hexagonmath.org/2612.10441) · [interactive page](https://onlytheorems.com/paper/ghz-four-rounds)
+
 In n parallel rounds of the GHZ game, three players receive x, y and x + y, where x and y are random strings of n bits. Each answers with n bits. They win if in every round the sum of the three answers is x OR y. How many of the 4ⁿ question pairs (x, y) can classical players win?
 
 | Rounds | 1 | 2 | 3 | 4 |
